@@ -1,4 +1,3 @@
-import react from 'react'
 import amenities from '../data/Amenities';
 
 

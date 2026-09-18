@@ -1,4 +1,3 @@
-import react from 'react'
 import testimonials from '../data/testimonials'
 
 
@@ -20,12 +19,13 @@ const Testimonials = () => {
             className="bg-white p-6 rounded-xl shadow hover:shadow-xl transition  duration-300"
           >
             <p className="text-gray-600 text-sm mb-4">
-              "{item.text}"
+              &quot;{item.text}&quot;
             </p>
 
             <h4 className="font-semibold text-gray-900">
               — {item.name}
             </h4>
+            {!item.approved && <p className="mt-2 text-xs text-amber-700">Pending clinic approval</p>}
           </div>
         ))}
 

@@ -1,5 +1,5 @@
-import React from 'react'
 import { NavLink } from 'react-router-dom';
+import clinic from '../../config/clinic';
 
 
 const Footer = () => {
@@ -11,9 +11,9 @@ const Footer = () => {
         
         <div>
           <h4 className="font-semibold text-gray-900 mb-3">Contact</h4>
-          <p>B2/8, SBM Layout, Anthivadi, Hosur</p>
-          <p className="mt-1">info@sakthidentalclinic.in</p>
-          <p className="mt-1">+91 9862890897 / +91 9363298118</p>
+            <p>{clinic.address}</p>
+          <p className="mt-1"><a href={`mailto:${clinic.email}`} className="hover:text-blue-600">{clinic.email}</a></p>
+          <p className="mt-1">{clinic.phones.join(' / ')}</p>
         </div>
 
         
@@ -40,9 +40,7 @@ const Footer = () => {
           <h4 className="font-semibold text-gray-900 mb-3">Follow Us</h4>
           <div className="flex flex-row justify-center gap-2">
             
-          <a className="hover:text-blue-600 text-xl cursor-pointer hover:scale-110 transition-transform duration-300 " href="#"><i className="fa-brands fa-instagram"></i></a>
-          <a className="hover:text-blue-600 text-xl cursor-pointer hover:scale-110 transition-transform duration-300 " href="#"><i className="fa-brands fa-facebook"></i></a>
-          <a className="hover:text-blue-600 text-xl cursor-pointer hover:scale-110 transition-transform duration-300 " href="#"><i className="fa-brands fa-youtube"></i></a>
+          <span className="text-sm text-gray-500">Social links to be configured</span>
           </div>
         </div>
 

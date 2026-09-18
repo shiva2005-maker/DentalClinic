@@ -1,5 +1,3 @@
-import React from 'react'
-
 const WelcomeBanner = () => {
   return (
     <section className="bg-blue-50 py-10 px-6">

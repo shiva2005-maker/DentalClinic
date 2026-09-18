@@ -1,7 +1,8 @@
-import React from 'react'
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { FreeMode } from "swiper/modules";
+import { Link } from 'react-router-dom';
+import clinic from '../config/clinic';
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -38,7 +39,8 @@ const Hero = () => {
                 <img
                   src={img}
                   className="w-full h-full md:h-[75vh] object-cover rounded-md"
-                  alt="Clinic banner"
+                  alt={`Sakthi Dental Clinic care environment, slide ${i + 1}`}
+                  loading={i === 0 ? 'eager' : 'lazy'}
                 />
 
                 <div className="absolute inset-0 bg-black/50"></div>
@@ -56,13 +58,13 @@ const Hero = () => {
                     </p>
 
                     <div className="mt-6 flex gap-4">
-                      <button className="bg-blue-600 px-6 py-3 rounded-md hover:bg-blue-700 transition">
+                      <Link to="/contact#appointment" className="bg-blue-600 px-6 py-3 rounded-md hover:bg-blue-700 transition">
                         Fix an Appointment
-                      </button>
+                      </Link>
 
-                      <button className="border border-white px-6 py-3 rounded-md hover:bg-white hover:text-black transition">
+                      <a href={`tel:${clinic.phones[0].replace(/\s/g, '')}`} className="border border-white px-6 py-3 rounded-md hover:bg-white hover:text-black transition">
                         Emergency Support
-                      </button>
+                      </a>
                     </div>
 
                   </div>
@@ -86,13 +88,13 @@ const Hero = () => {
                   </p>
 
                   <div className="mt-4 flex flex-col gap-3">
-                    <button className="bg-blue-600 text-white py-3 rounded-md">
+                    <Link to="/contact#appointment" className="bg-blue-600 text-white py-3 rounded-md text-center">
                       Fix an Appointment
-                    </button>
+                    </Link>
 
-                    <button className="border border-gray-400 py-3 rounded-md">
+                    <a href={`tel:${clinic.phones[0].replace(/\s/g, '')}`} className="border border-gray-400 py-3 rounded-md text-center">
                       Emergency Support
-                    </button>
+                    </a>
                   </div>
 
                 </div>

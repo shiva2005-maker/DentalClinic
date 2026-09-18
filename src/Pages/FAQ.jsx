@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import faqs from '../data/FAQ'
 
 
@@ -27,18 +27,18 @@ const FAQ = () => {
           >
             <button
               onClick={() => toggle(i)}
+              aria-expanded={openIndex === i}
+              aria-controls={`faq-answer-${i}`}
               className="w-full text-left px-5 py-3 flex justify-between items-center bg-blue-300  hover:bg-blue-100  transition duration-300 delay-200"
             >
               <span className="font-medium text-gray-900">
                 {item.q}
               </span>
-              <span className="text-xl">
-                {openIndex === i ? "-" : "+"}
-              </span>
+              <span className="text-xl" aria-hidden="true">{openIndex === i ? '−' : '+'}</span>
             </button>
 
             {openIndex === i && (
-              <div className="px-5 py-4 text-gray-600 bg-blue-50 ">
+              <div id={`faq-answer-${i}`} className="px-5 py-4 text-gray-600 bg-blue-50 ">
                 {item.a}
               </div>
             )}
